@@ -2,3 +2,4 @@ node_modules/
 output/
 out/
 .DS_Store
+sites/
