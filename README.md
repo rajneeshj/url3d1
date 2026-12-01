@@ -5,8 +5,8 @@ Turn a simple, old-style website into a 3D, scroll-animated site.
 The pipeline has four stages. Each one writes a file the next stage reads:
 
 1. **Harvest** (done): crawl the site and save its text, images, business details and design tokens to `out/<domain>/site.json`.
-2. **Storyboard** (next): Claude maps each section of `site.json` to a 3D scene type and camera move, then writes `storyboard.json`.
-3. **Generate**: a Next.js + React Three Fiber + GSAP ScrollTrigger + Lenis template is filled in from the storyboard.
+2. **Storyboard** (done): Claude maps each section of `site.json` to a 3D scene type and camera move, then writes `storyboard.json`.
+3. **Generate** (next): a Next.js + React Three Fiber + GSAP ScrollTrigger + Lenis template is filled in from the storyboard.
 4. **Ship**: mobile fallback, Lighthouse checks, deploy to Vercel. (Scroll-through video export comes later.)
 
 ## Harvest
@@ -35,5 +35,17 @@ If dembrandt can't find a browser, start Chromium with `--remote-debugging-port=
 | `tokens/` | dembrandt output: DTCG tokens (`dembrandt.json`), Tailwind v4 theme (`theme.css`) |
 
 The page text is kept exactly as written. Get the business owner's permission before you publish anything built from their photos and copy.
+
+## Storyboard
+
+In Claude Code, ask: *"Storyboard out/example.com"*. The `storyboard` skill (`.claude/skills/storyboard/SKILL.md`) reads `site.json`, picks scenes from the fixed library in `storyboard/scenes.json`, and writes `out/<domain>/storyboard.json`. Then check it:
+
+```bash
+node storyboard/validate.mjs out/example.com/storyboard.json
+```
+
+The validator fails if a scene uses an unknown type, camera move or scroll length, misses required content, points to a missing image, or shows any text that isn't word for word from the original site. New wording must be marked `"derived": true` and is listed for review. It also writes `storyboard.md`, a one-page summary to approve.
+
+Scene types: `hero-photo-depth`, `hero-object`, `text-reveal`, `service-ring`, `portrait-spotlight`, `photo-gallery-depth`, `steps-path`, `logo-wall`, `trust-badges`, `location-map`, `cta-finale`.
 
 Harvest results in `out/` are git-ignored, since they contain another business's photos and copy.

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "about": "The fixed library of scene types a storyboard may use. The site generator (stage 3) has one tested React Three Fiber component per type. A storyboard may only pick from these types and set their params; it never invents new ones.",
+  "cameraMoves": {
+    "dolly-in": "Camera moves straight toward the subject as you scroll.",
+    "dolly-out": "Camera pulls back to reveal more of the scene.",
+    "orbit": "Camera circles the subject, up to the given degrees.",
+    "crane-up": "Camera rises and tilts down, like a crane shot.",
+    "truck": "Camera slides sideways past the subject.",
+    "follow-path": "Camera travels along a curved path through waypoints.",
+    "static": "Camera holds; only objects and text animate."
+  },
+  "types": {
+    "hero-photo-depth": {
+      "use": "Opening scene built from a real photo (storefront, team, interior). The photo gets a depth map so it becomes a 2.5D plane the camera can move into.",
+      "camera": ["dolly-in", "crane-up", "orbit"],
+      "scrollLength": [1.5, 3],
+      "content": { "required": ["heading", "image"], "optional": ["subheading", "ctas", "badge"] },
+      "params": { "depthStrength": "0.0-1.0, how much the photo pops out", "overlay": "0.0-0.8, darkening behind text", "particles": "none | dust | bokeh" },
+      "mobile": "Plain photo with a slow Ken Burns zoom; text and buttons unchanged."
+    },
+    "hero-object": {
+      "use": "Opening scene centred on one 3D object that represents the business (product, symbol, extruded logo).",
+      "camera": ["orbit", "dolly-in", "static"],
+      "scrollLength": [1.5, 3],
+      "content": { "required": ["heading", "object"], "optional": ["subheading", "ctas"] },
+      "params": { "object": "logo-extrude | procedural:<name> | glb:<path>", "material": "glass | matte | metal | clay", "spin": "degrees turned over the scene" },
+      "mobile": "Object renders at lower detail with auto-rotation instead of scroll control."
+    },
+    "text-reveal": {
+      "use": "A short statement or paragraph that deserves a full screen: mission, award, key promise.",
+      "camera": ["static", "dolly-in"],
+      "scrollLength": [0.8, 1.5],
+      "content": { "required": ["body"], "optional": ["heading", "image", "eyebrow"] },
+      "params": { "split": "words | lines", "background": "gradient | particles | image-blur" },
+      "mobile": "Same, with lines instead of words."
+    },
+    "service-ring": {
+      "use": "A list of 4 to 24 services, products or features. Cards sit on a 3D ring or helix that turns as you scroll.",
+      "camera": ["orbit", "follow-path", "static"],
+      "scrollLength": [2, 4],
+      "content": { "required": ["heading", "groups"], "optional": ["eyebrow", "body", "image"] },
+      "params": { "shape": "ring | helix | grid-tilt", "cardStyle": "glass | solid | outline", "groupColors": "true to tint each group with a token colour" },
+      "mobile": "Horizontal swipe carousel, one group per row."
+    },
+    "portrait-spotlight": {
+      "use": "Introduce a person (owner, doctor, chef). Their photo sits on a lit plane; a light sweep crosses it as the bio appears.",
+      "camera": ["dolly-in", "truck", "orbit"],
+      "scrollLength": [1, 2],
+      "content": { "required": ["heading", "image", "body"], "optional": ["eyebrow", "name", "ctas"] },
+      "params": { "light": "warm | cool | brand", "frame": "circle | arch | rect" },
+      "mobile": "Photo above text with a fade-in."
+    },
+    "photo-gallery-depth": {
+      "use": "2 to 6 lifestyle photos floating at different depths; the camera drifts through them.",
+      "camera": ["truck", "dolly-in", "follow-path"],
+      "scrollLength": [1.5, 3],
+      "content": { "required": ["images"], "optional": ["heading", "body", "ctas"] },
+      "params": { "spread": "tight | wide", "tilt": "degrees of card tilt" },
+      "mobile": "Stacked photos with parallax offsets."
+    },
+    "steps-path": {
+      "use": "A process in 2 to 6 steps (how a visit works, how to order). The camera follows a path past each numbered waypoint.",
+      "camera": ["follow-path"],
+      "scrollLength": [2, 4],
+      "content": { "required": ["heading", "steps"], "optional": ["eyebrow", "body"] },
+      "params": { "path": "s-curve | straight | spiral", "markers": "numbers | icons" },
+      "mobile": "Vertical timeline with a progress line."
+    },
+    "logo-wall": {
+      "use": "Partner, insurance or client logos. Tiles sit on a grid that ripples and tilts with scroll.",
+      "camera": ["static", "crane-up"],
+      "scrollLength": [1, 1.5],
+      "content": { "required": ["logos"], "optional": ["heading", "body", "list"] },
+      "params": { "ripple": "0.0-1.0", "monochrome": "true to tint logos with the text colour" },
+      "mobile": "Static wrapping grid."
+    },
+    "trust-badges": {
+      "use": "Ratings, awards, years in business, review count. Numbers count up; badges float in.",
+      "camera": ["static"],
+      "scrollLength": [0.8, 1.2],
+      "content": { "required": ["badges"], "optional": ["heading", "body"] },
+      "params": { "countUp": "true to animate numbers" },
+      "mobile": "Same."
+    },
+    "location-map": {
+      "use": "Where to find the business: a stylised 3D map tile with a pin that drops at the real coordinates, plus address, hours and phone.",
+      "camera": ["crane-up", "orbit", "dolly-in"],
+      "scrollLength": [1.5, 2.5],
+      "content": { "required": ["geo", "address"], "optional": ["heading", "hours", "phone", "ctas", "image"] },
+      "params": { "mapStyle": "light | dark | brand", "buildings": "true to extrude nearby blocks" },
+      "mobile": "Flat map image with the pin, details below."
+    },
+    "cta-finale": {
+      "use": "Closing scene. Particles gather into the logo, then the main call to action appears.",
+      "camera": ["dolly-out", "static"],
+      "scrollLength": [1, 2],
+      "content": { "required": ["heading", "ctas"], "optional": ["body", "logo", "phone"] },
+      "params": { "particles": "logo | sparkle | none" },
+      "mobile": "Logo fade-in with buttons."
+    }
+  }
+}

@@ -104,6 +104,15 @@ function extractPage() {
         seenText.add(t);
         cur.blocks.push({ type: tag, text: t });
       }
+    } else if (/^(div|span|strong|em|time|address)$/.test(tag) && visible(el)
+      && !el.closest('p, li, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, figcaption, a, button, label')
+      && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
+      // Loose text in divs/spans (hours tables, step descriptions, badges) that site builders often use.
+      const t = clean(el.innerText);
+      if (t && t.length > 1 && t.length < 600 && !seenText.has(t)) {
+        seenText.add(t);
+        cur.blocks.push({ type: 'text', text: t });
+      }
     } else if (tag === 'img' && visible(el)) {
       const src = el.currentSrc || el.src;
       if (src && !src.startsWith('data:')) {
